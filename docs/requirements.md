@@ -1,0 +1,21 @@
+# Requirements
+
+| ID | Requirement | Pass test |
+|----|-------------|-----------|
+| R1 | A student can type a question on a web page. | Empty input shows a message. |
+|    | Questions longer than 300 letters are refused. | 301 letters show a message. |
+| R2 | A covered question is answered from the FAQ | "When does the library open?" |
+|    | and the FAQ heading is shown. | shows "Library timings". |
+| R3 | A question not in the FAQ gets: | "Who won the cricket match?" |
+|    | "I do not know. Please contact the office." | gets that reply. |
+| R4 | If the AI cannot be used, the app shows | Remove the key: the FAQ text |
+|    | the FAQ text itself. | still appears. |
+| R5 | The API key is never in code or on GitHub. | Search the repository. |
+| R6 | A health page shows the app is running. | /health returns status ok. |
+
+## User stories
+- As a student, I want quick answers so that I need not visit the office.
+- As office staff, I want answers only from our FAQ so that rules stay correct.
+- As a student, I want to see the source so that I can trust the answer.
+
+Approved by: ____________   Date: ______
