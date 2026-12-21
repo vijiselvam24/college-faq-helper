@@ -22,3 +22,8 @@ Login, student records, fee payment, voice, regional languages.
 Free tools only. No personal data. Made-up or approved FAQ text only.
 
 Approved by: ____________   Date: ______
+## User Interview Findings
+
+1. Students need quick information about library timings.
+2. Students ask friends about bus pass applications.
+3. Students find it difficult to get college information in one place.
