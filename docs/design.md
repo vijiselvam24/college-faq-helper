@@ -2,36 +2,41 @@
 
 ## Flow
 1. The browser sends the question to our Flask server.
-2. The server checks it is not empty and not too long.
-3. The server finds the best FAQ section by matching words.
-4. No section found: reply "I do not know. Please contact the office."
-5. Section found: ask the AI to answer using only that section.
-6. AI not available: show the section text instead.
+2. The server checks whether the question is empty or longer than 300 characters.
+3. The server searches for the best FAQ section by matching words.
+4. If no section is found, reply "I do not know. Please contact the office."
+5. If a section is found, check the AI call limit.
+6. Ask the AI to answer using only that section.
+7. If AI is unavailable, show the FAQ text instead.
+8. If AI returns UNKNOWN, show the unknown message.
+9. Otherwise, return the AI answer with its FAQ source.
 
 ## Files
 | File | One job |
 |------|---------|
-| app.py | Web routes: page, API, health |
+| app.py | Web routes |
 | service.py | Decides what to reply |
-| faq.py | Reads the FAQ and finds a section |
+| faq.py | Reads and searches FAQ sections |
 | ai.py | Calls the AI model |
-| limiter.py | Limits AI calls per minute |
-| data/faq.md | The approved FAQ text |
-| templates/index.html | The page |
-| static/style.css | Colours and layout |
+| limiter.py | Limits AI calls |
+| data/faq.md | Approved FAQ text |
+| templates/index.html | Web page |
+| static/style.css | Page design |
 | tests/ | Automatic tests |
 
 ## Routes
 | Route | Method | Gives |
 |-------|--------|-------|
-| / | GET, POST | The web page |
-| /api/ask | POST | JSON: ok, answer, source, mode |
-| /health | GET | JSON: status |
+| / | GET, POST | Web page |
+| /api/ask | POST | JSON response |
+| /health | GET | Health status |
 
 ## Decisions
 - Flask: small and easy to explain.
-- Word matching, not a vector database: enough for a small FAQ.
-- Key kept in an environment variable on the server.
+- Word matching: suitable for a small FAQ.
+- AI uses only the selected FAQ section.
+- API key is kept in an environment variable.
 - No database: the app stores no student data.
+- If AI is unavailable, show the FAQ text.
 
-Approved by: ____________   Date: ______
+Approved by: Viji S   Date: 23-12-2026
