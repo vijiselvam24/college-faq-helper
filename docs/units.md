@@ -10,5 +10,4 @@
 A bolt is one short work cycle: plan, build, test, review, save.
 Order matters: U1, then U2, U3, U4. Do not start a unit until the one
 before it passes.
-
-Approved by: ____________   Date: ______
+Approved by: Viji S   Date: 23-12-2026
