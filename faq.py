@@ -1,3 +1,4 @@
+
 import re
 from pathlib import Path
 
@@ -46,14 +47,4 @@ def search(question, sections, minimum=2):
         if score > best_score:
             best, best_score = section, score
     return best if best_score >= minimum else None
-sections = load_sections()
 
-question = "cricket"
-
-result = search(question, sections)
-
-if result:
-    print("Question:", question)
-    print("Answer:", result["text"])
-else:
-    print("Sorry, I do not know.")
